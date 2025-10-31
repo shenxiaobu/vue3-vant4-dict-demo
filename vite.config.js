@@ -20,10 +20,7 @@ export default defineConfig({
       resolvers: [VantResolver()],
     }),
     Components({
-      resolvers: [
-        dictResolver({ componentsPreFix: 'Dict', from: '@/lib/vue3-vant4-dict.js' }),
-        VantResolver(),
-      ],
+      resolvers: [dictResolver(), VantResolver()],
     }),
   ],
   css: {

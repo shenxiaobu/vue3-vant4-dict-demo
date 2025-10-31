@@ -20,7 +20,7 @@ app.use(createPinia())
 app.use(router)
 
 import { commonApi } from '@/api'
-import vue3Vant4Dict from '@/lib/vue3-vant4-dict'
+import vue3Vant4Dict from 'vue3-vant4-dict'
 import dictConfig from '@/dict-config.js'
 
 const res = await commonApi.getGlobalConfigApi()

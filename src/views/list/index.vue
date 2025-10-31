@@ -4,7 +4,7 @@ defineOptions({
 })
 
 import { ref } from 'vue'
-import { getLabelByCodeFilter } from "@/lib/vue3-vant4-dict"
+import { getLabelByCodeFilter } from "vue3-vant4-dict"
 const offset = ref({ x: 24, y: 66 });
 // 模拟数据接口
 const fetchListData = async (page, size, searchParams, sign) => {

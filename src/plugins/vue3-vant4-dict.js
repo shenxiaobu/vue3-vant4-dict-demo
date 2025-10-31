@@ -1,4 +1,4 @@
-import { Button, DropdownItem, Select, Date } from '@/lib/vue3-vant4-dict'
+import { Button, DropdownItem, Select, Date } from 'vue3-vant4-dict'
 import 'vant/es/icon/style'
 import 'vant/es/field/style'
 import 'vant/es/button/style'
