@@ -1,0 +1,85 @@
+.flex-c-a {
+  justify-content: space-around;
+  display: flex;
+  align-items: center;
+}
+
+.flex-c-s {
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+}
+.flex-c-e {
+  justify-content: flex-end;
+  display: flex;
+  align-items: center;
+}
+.flex-c-c {
+  justify-content: center;
+  display: flex;
+  align-items: center;
+}
+.flex-c-b {
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-shrink {
+  flex-shrink: 0;
+}
+.flex-grow {
+  flex-grow: 1;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.title {
+  padding-left: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  position: relative;
+  color: @primary-color;
+  &::after {
+    content: '';
+    width: 4px;
+    height: 16px;
+    background: @primary-color;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+}
+
+.clearfix:after {
+  content: '.';
+  display: block;
+  height: 0;
+  clear: both;
+  visibility: hidden;
+}
+
+.clearfix {
+  *zoom: 1;
+  /*ie6清除浮动的方式 *号只有IE6-IE7执行，其他浏览器不执行*/
+}
+
+// 一行省略号
+.xz-ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// 两行省略号
+.xz-ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
