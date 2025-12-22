@@ -2,11 +2,13 @@
 import '@vant/touch-emulator'
 
 import './styles/index.less'
-// 2. 引入组件样式
-// import 'vant/lib/index.css'
+
+// 2. 引入vant
+import Vant from 'vant'
+import 'vant/lib/index.css'
 
 // 引入vue3-vant4-dict样式
-import './lib/style.css'
+import 'vue3-vant4-dict/style.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
@@ -15,6 +17,8 @@ import App from './App.vue'
 import router from './router'
 
 const app = createApp(App)
+
+app.use(Vant)
 
 app.use(createPinia())
 app.use(router)
@@ -27,7 +31,7 @@ const res = await commonApi.getGlobalConfigApi()
 const resultConfig = { ...dictConfig, version: res.version }
 app.use(vue3Vant4Dict, resultConfig)
 
-// // 按需引入
+// 按需引入
 // import registerDictComponents from '@/plugins/vue3-vant4-dict'
 // registerDictComponents(app)
 

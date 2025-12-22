@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="dict-tabs-demo">
     <div class="title">普通用法</div>
-    <dict-tabs v-model:active="status1" dictType="STATUS"></dict-tabs>
+    <dict-tabs v-model:active="status1" class="huhu" dictType="STATUS"></dict-tabs>
     <div class="title">动态赋值</div>
     <dict-tabs v-model:active="status2" dictType="STATUS"></dict-tabs>
     <div class="title">过滤用法</div>

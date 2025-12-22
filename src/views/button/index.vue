@@ -55,6 +55,10 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <div class="button-demo">
+    <div class="title">modelValue代替原生text属性</div>
+    <div class="demo-box">
+      <dict-button class="hahaha" modelValue="提交" size="small"></dict-button>
+    </div>
     <div class="title">普通用法</div>
     <div class="demo-box">
       <dict-button modelValue="1" dictType="STATUS" size="small"></dict-button>
@@ -94,6 +98,18 @@ onBeforeUnmount(() => {
       <dict-button modelValue="3" dictType="STATUS" size="small" :judgeDisabledFun="judgeDisabledFun"></dict-button>
       <dict-button modelValue="4" dictType="STATUS" size="small" :judgeDisabledFun="judgeDisabledFun"></dict-button>
       <dict-button modelValue="5" dictType="STATUS" size="small" :judgeDisabledFun="judgeDisabledFun"></dict-button>
+    </div>
+
+    <div class="title">配置defaultVal</div>
+    <div class="demo-box">
+      <dict-button modelValue="8" defaultVal="找不到该字典值对应label" dictType="STATUS" size="small"
+        :judgeDisabledFun="judgeDisabledFun"></dict-button>
+    </div>
+
+    <div class="title">配置emptyText</div>
+    <div class="demo-box">
+      <dict-button emptyText="未配置modelValue" modelValue="" dictType="STATUS" size="small"
+        :judgeDisabledFun="judgeDisabledFun"></dict-button>
     </div>
 
     <div class="title">属性继承</div>

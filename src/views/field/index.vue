@@ -17,7 +17,7 @@ const mask4 = ref('')
 const mask5 = ref('')
 </script>
 <template>
-  <van-form class="dict-field-demo" input-align="left" label-align="top">
+  <van-form class="dict-field-demo" input-align="right" label-align="left">
     <div class="title">普通用法</div>
     <dict-field label="姓名" v-model="name1" placeholder="请输入姓名" clearable></dict-field>
     <div class="title">便捷脱敏用法</div>
@@ -48,7 +48,8 @@ const mask5 = ref('')
     <dict-field label="家庭住址" v-model="address" placeholder="请输入家庭住址" clearable maskType="address" is-link></dict-field>
 
     <div class="title">插槽继承</div>
-    <dict-field label="left-icon" v-model="name2" placeholder="请输入姓名" clearable maskType="name">
+    <dict-field label="left-icon" v-model="name2" placeholder="请输入姓名"
+      @click-input="() => { console.log('clickInput事件') }" clearable maskType="name">
       <template #left-icon>
         <van-icon name="user-circle-o" />
       </template>

@@ -59,6 +59,10 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <div class="tag-demo">
+    <div class="title">无dictType时modelValue就是label</div>
+    <div class="demo-box">
+      <dict-tag modelValue="nice" class="huhu" size="small"></dict-tag>
+    </div>
     <div class="title">普通用法</div>
     <div class="demo-box">
       <dict-tag modelValue="1" dictType="STATUS"></dict-tag>

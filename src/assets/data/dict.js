@@ -1,4 +1,109 @@
 export default {
+  FRUITS: [
+    {
+      value: '1',
+      label: '西瓜',
+      id: '1',
+      parentId: '0',
+    },
+    {
+      value: '2',
+      label: '草莓',
+      id: '2',
+      parentId: '0',
+    },
+    {
+      value: '3',
+      label: '莲雾',
+      id: '2',
+      parentId: '0',
+    },
+    {
+      value: '4',
+      label: '荔枝',
+      id: '2',
+      parentId: '0',
+    },
+    {
+      value: '5',
+      label: '青梅',
+      id: '2',
+      parentId: '0',
+    },
+    {
+      value: '6',
+      label: '芒果',
+      id: '2',
+      parentId: '0',
+    },
+    {
+      value: '7',
+      label: '火龙果',
+      id: '2',
+      parentId: '0',
+    },
+    {
+      value: '8',
+      label: '山竹',
+      id: '2',
+      parentId: '0',
+    },
+    {
+      value: '9',
+      label: '橙子',
+      id: '2',
+      parentId: '0',
+    },
+    {
+      value: '10',
+      label: '人参果',
+      id: '2',
+      parentId: '0',
+    },
+  ],
+  SPORTS: [
+    {
+      value: '1',
+      label: '篮球',
+    },
+    {
+      value: '2',
+      label: '足球',
+      vanDisabled: 1,
+    },
+    {
+      value: '3',
+      label: '乒乓球',
+    },
+    {
+      value: '4',
+      label: '羽毛球',
+    },
+    {
+      value: '5',
+      label: '网球',
+    },
+    {
+      value: '6',
+      label: '保龄球',
+    },
+    {
+      value: '7',
+      label: '水球',
+    },
+    {
+      value: '8',
+      label: '台球',
+    },
+    {
+      value: '9',
+      label: '跑步',
+    },
+    {
+      value: '10',
+      label: '游泳',
+    },
+  ],
   LIST_TYPE: [
     {
       label: '普通模式',
@@ -136,6 +241,12 @@ export default {
     },
   ],
   COUNTRY: [
+    {
+      id: '35020000', // 树形数据 的id 字段 可配置 treeSetting.idField 字段修改  此字段用于 将一维数组转化为树形结构的依据
+      parentId: '0', // 树形数据的 父级id 字段 可配置 treeSetting.parentIdField 字段修改 此字段用于 将一维数组转化为树形结构的依据
+      value: '20', // 树形数据 的value 字段 可配置 format.value 字段修改 如果与 一维数组的value字段不一致时，那可以配置 treeSetting.valueField 字段修改
+      label: '厦门市', // 树形数据 的label 字段 可配置 format.label 字段修改 如果与 一维数组的label字段不一致时，那可以配置 treeSetting.labelField 字段修改
+    },
     {
       id: '35060000', // 树形数据 的id 字段 可配置 treeSetting.idField 字段修改  此字段用于 将一维数组转化为树形结构的依据
       parentId: '0', // 树形数据的 父级id 字段 可配置 treeSetting.parentIdField 字段修改 此字段用于 将一维数组转化为树形结构的依据

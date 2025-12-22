@@ -5,7 +5,10 @@ defineOptions({
 </script>
 <template>
   <van-form class="dict-cell-demo">
-    <dict-cell title="姓名" modelValue="沈小布" maskType="name"></dict-cell>
+    <dict-cell title="配置defaultVal" modelValue="7" defaultVal="defaultVal" dictType="SEX"></dict-cell>
+    <dict-cell title="配置emptyText" modelValue="" emptyText="emptyText" dictType="SEX"></dict-cell>
+    <dict-cell title="空值" modelValue="3123ha" dateFormat="date"></dict-cell>
+    <dict-cell title="姓名" class="huhu" modelValue="沈小布" maskType="name"></dict-cell>
     <dict-cell title="性别" modelValue="1" dictType="SEX"></dict-cell>
     <dict-cell title="性别" modelValue="1,2" dictType="SEX"></dict-cell>
     <dict-cell title="性别" :modelValue="['1', '2']" dictType="SEX"></dict-cell>

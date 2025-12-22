@@ -4,6 +4,7 @@ defineOptions({
 })
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 const status1 = ref([])
+const status111 = ref([])
 const status2 = ref(['2'])
 const status3 = ref([])
 const status4 = ref([])
@@ -96,9 +97,11 @@ onBeforeUnmount(() => {
   <van-form class="dict-multiple-select-demo" input-align="left" label-align="top">
     <div class="title">普通用法</div>
     <dict-multiple-select label="状态" placeholder="请选择状态" v-model="status1" dictType="STATUS"></dict-multiple-select>
-    <div class="title">动态赋值</div>
-    <dict-multiple-select label="状态" :disabled="true" placeholder="请选择状态" v-model="status2"
+    <div class="title">快速搜索</div>
+    <dict-multiple-select label="状态" filterable placeholder="请选择状态" v-model="status111"
       dictType="STATUS"></dict-multiple-select>
+    <div class="title">动态赋值</div>
+    <dict-multiple-select label="状态" placeholder="请选择状态" v-model="status2" dictType="STATUS"></dict-multiple-select>
     <div class="title">过滤用法</div>
     <dict-multiple-select label="dictType过滤" placeholder="请选择状态" v-model="status3"
       :dictType="{ type: 'STATUS', filters: '1', reverse: true }"></dict-multiple-select>

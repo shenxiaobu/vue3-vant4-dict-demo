@@ -3,7 +3,9 @@ defineOptions({
   name: "DictSelectDemo"
 })
 import { onMounted, onBeforeUnmount, ref } from 'vue'
+const status01 = ref("9")
 const status1 = ref('')
+const status111 = ref('')
 const status2 = ref('2')
 const status3 = ref('')
 const status4 = ref('')
@@ -23,7 +25,7 @@ const status18 = ref('')
 const status19 = ref('')
 
 const filterDataFun = (list) => {
-  return list.filter((item) => item.value !== '2')
+  return list.filter((item) => item.value === '54562')
 }
 
 const disabledDataFun = (item) => {
@@ -90,17 +92,29 @@ onBeforeUnmount(() => {
     window.clearInterval(timer)
   }
 })
+
+const myForm = ref(null)
+const handleSubmit = () => {
+  myForm.value.validate()
+}
 </script>
 <template>
-  <van-form class="dict-select-demo" input-align="left" label-align="top">
-    <div class="title">普通用法</div>
-    <dict-select label="状态" placeholder="请选择状态" v-model="status1" dictType="STATUS"></dict-select>
+  <van-form ref="myForm" class="dict-select-demo" label-align="top">
+    <div class="title" @click="handleSubmit">默认值</div>
+    <dict-select id="text" class="hahah" required defaultVal="defaultVal" inheritClass label="状态" placeholder="请选择状态"
+      :rules="[{ required: true, message: '请选择' }]" v-model="status01" dictType="STATUS"></dict-select>
+    <div class="title" @click="handleSubmit">普通用法</div>
+    <dict-select id="text" class="hahah" required inheritClass label="状态" placeholder="请选择状态"
+      :rules="[{ required: true, message: '请选择' }]" v-model="status1" dictType="STATUS"></dict-select>
+    <div class="title" @click="handleSubmit">快速搜索</div>
+    <dict-select id="text" filterable inheritClass title="搜索" label="状态" placeholder="请选择状态"
+      :rules="[{ required: true, message: '请选择' }]" v-model="status111" dictType="STATUS"></dict-select>
     <div class="title">动态赋值</div>
     <dict-select label="状态" placeholder="请选择状态" v-model="status2" dictType="STATUS"></dict-select>
     <div class="title">过滤用法</div>
     <dict-select label="dictType过滤" placeholder="请选择状态" v-model="status3"
       :dictType="{ type: 'STATUS', filters: '1', reverse: true }"></dict-select>
-    <dict-select label="filterDataFun过滤" placeholder="请选择状态" v-model="status4" dictType="STATUS"
+    <dict-select label="filterDataFun过滤" required title="选择状态" placeholder=" 请选择状态" v-model="status4" dictType="STATUS"
       :filterDataFun="filterDataFun"></dict-select>
     <dict-select label="叠加过滤" placeholder="请选择状态" v-model="status5"
       :dictType="{ type: 'STATUS', filters: '1', reverse: true }" :filterDataFun="filterDataFun"></dict-select>

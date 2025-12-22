@@ -3,14 +3,22 @@ defineOptions({
   name: "DictListDemo"
 })
 
-import { ref } from 'vue'
+import { reactive, ref, watch, onMounted, nextTick } from 'vue'
 import { getLabelByCodeFilter } from "vue3-vant4-dict"
+import { showToast } from "vant";
+import { useRoute } from "vue-router"
+const route = useRoute()
 const offset = ref({ x: 24, y: 66 });
+const pageSize = ref(10)
+const DictListRef = ref(null)
+
+const searchParams = reactive({ keyword: '', status: '' })
+
 // 模拟数据接口
-const fetchListData = async (page, size, searchParams, sign) => {
+const fetchListData = async (page, size) => {
   const params = { page, size, ...searchParams }
   // 实际项目中替换为真实接口调用
-  console.log('请求参数:', { page, size, ...searchParams }, sign);
+  console.log('请求参数:', { page, size, ...searchParams });
   // 模拟网络请求
   const data = await getListApi(params)
   // 模拟返回数据
@@ -35,38 +43,64 @@ const getListApi = (params) => {
         }
       }
       resolve({ list: data, total });
-    }, 2000);
+    }, 1000);
   });
   return promise;
 };
 
 const activeType = ref('normal')
-const dictChange = (value) => {
-  if (activeType.value === value) {
-    // eslint-disable-next-line
+const dictChange = async (val) => {
+  if (activeType.value === val) {
     showToast('您当前已处于该模式');
     return
   }
-  activeType.value = value
+  if (searchParams.keyword && val === "validate") {
+    await nextTick()
+    setTimeout(() => {
+      DictListRef.value.handleSearch()
+    }, 300);
+  }
+  activeType.value = val
 };
 
-const searchParams = ref({ keyword: '', status: '' })
 
-const DictListRef = ref(null)
 const handleSearch = () => {
-  DictListRef.value.handleSearch(searchParams.value)
+  DictListRef.value.handleSearch()
 };
 
-const validateSearchParamsFun = (params) => {
-  if (!params.keyword) {
-    // eslint-disable-next-line
+const validateSearchParamsFun = () => {
+  if (!searchParams.keyword) {
     showToast('请输入关键词');
-    DictListRef.value.reset()
     return false
   } else {
     return true
   }
 };
+
+// 监听 query 变化（首次加载和后续变化都会触发）
+watch(
+  () => route.query, // 监听的目标：路由 query
+  (newQuery) => {
+    if (newQuery) {
+      if (newQuery.pageSize) {
+        pageSize.value = Number(newQuery.pageSize)
+      }
+      if (newQuery.keyword) {
+        searchParams.keyword = newQuery.keyword
+      }
+    }
+  },
+  { immediate: true } // 立即执行一次（处理首次加载的 query）
+)
+
+// 新增：挂载时添加监听，卸载时移除
+onMounted(() => {
+  if (searchParams.keyword && activeType.value === "validate") {
+    DictListRef.value.handleSearch()
+  }
+})
+
+
 </script>
 <template>
   <div class="dict-list-demo">
@@ -78,21 +112,23 @@ const validateSearchParamsFun = (params) => {
         </template>
       </dict-popover>
     </van-floating-bubble>
-    <dict-list v-if="activeType === 'normal'" :fetchData="fetchListData" :enablePullRefresh="false"
+    <dict-list v-if="activeType === 'normal'" :pageSize="pageSize" :fetchData="fetchListData" :enablePullRefresh="false"
       finished-text="兄弟，我已经到底了">
       <!-- 列表项插槽 -->
       <template #list-item="{ item }">
         <van-cell :title="item.id" :value="item.text" />
       </template>
     </dict-list>
-    <dict-list v-if="activeType === 'pullRefresh'" :fetchData="fetchListData" finished-text="兄弟，我已经到底了">
+    <dict-list v-if="activeType === 'pullRefresh'" :pageSize="pageSize" :fetchData="fetchListData"
+      finished-text="兄弟，我已经到底了">
       <!-- 列表项插槽 -->
       <template #list-item="{ item }">
         <van-cell :title="item.id" :value="item.text" />
       </template>
     </dict-list>
 
-    <dict-list v-if="activeType === 'search'" ref="DictListRef" :fetchData="fetchListData" finished-text="兄弟，我已经到底了">
+    <dict-list v-if="activeType === 'search'" ref="DictListRef" :pageSize="pageSize" :fetchData="fetchListData"
+      finished-text="兄弟，我已经到底了">
       <!-- 搜索条件插槽 -->
       <template #search>
         <van-sticky class="search-wrap">
@@ -109,8 +145,8 @@ const validateSearchParamsFun = (params) => {
       </template>
     </dict-list>
 
-    <dict-list v-if="activeType === 'validate'" ref="DictListRef" :fetchData="fetchListData" :immediateLoad="false"
-      :validateSearchParamsFun="validateSearchParamsFun" finished-text="兄弟，我已经到底了">
+    <dict-list v-if="activeType === 'validate'" ref="DictListRef" :pageSize="pageSize" :fetchData="fetchListData"
+      :immediateLoad="false" :validateSearchParamsFun="validateSearchParamsFun" finished-text="兄弟，我已经到底了">
       <!-- 搜索条件插槽 -->
       <template #search>
         <van-sticky class="search-wrap">

@@ -10,7 +10,7 @@ import {
   getTreeItemByCode, getTreeItemByLabel, getTreePathByValue,
   getLabelByCodeFilter, getLabelByCodesFilter, getCodeByLabelFilter, getCodeByLabelsFilter,
   getTreeLabelByCodeFilter, getTreeLabelByCodesFilter, getTreeCodeByLabelFilter, getTreeCodeByLabelsFilter
-} from "@/lib/vue3-vant4-dict";
+} from "vue3-vant4-dict";
 
 const handleGetDictConfig = () => {
   console.log(getDictConfig());

@@ -5,10 +5,10 @@ import path from 'path'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
-import AutoImport from 'unplugin-auto-import/vite'
-import Components from 'unplugin-vue-components/vite'
-import { VantResolver } from '@vant/auto-import-resolver'
-import { dictResolver } from './src/lib/vue3-vant4-dict'
+// import AutoImport from 'unplugin-auto-import/vite'
+// import Components from 'unplugin-vue-components/vite'
+// import { VantResolver } from '@vant/auto-import-resolver'
+// import { dictResolver } from 'vue3-vant4-dict'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -16,12 +16,15 @@ export default defineConfig({
   plugins: [
     vue(),
     vueDevTools(),
-    AutoImport({
-      resolvers: [VantResolver()],
-    }),
-    Components({
-      resolvers: [dictResolver(), VantResolver()],
-    }),
+    // AutoImport({
+    //   resolvers: [VantResolver()],
+    // }),
+    // Components({
+    //   resolvers: [
+    //     dictResolver({ componentsPreFix: 'Dict', from: 'vue3-vant4-dict' }),
+    //     VantResolver(),
+    //   ],
+    // }),
   ],
   css: {
     preprocessorOptions: {

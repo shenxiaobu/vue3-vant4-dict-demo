@@ -31,6 +31,15 @@ const router = createRouter({
       },
     },
     {
+      path: '/buttons',
+      name: 'dictButtonsDemo',
+      component: () => import('../views/buttons/index.vue'),
+      meta: {
+        title: 'dict-buttons',
+        hidden: false,
+      },
+    },
+    {
       path: '/action-sheet',
       name: 'dictActionSheetDemo',
       component: () => import('../views/action-sheet/index.vue'),
@@ -58,6 +67,15 @@ const router = createRouter({
       },
     },
     {
+      path: '/text',
+      name: 'dictTextDemo',
+      component: () => import('../views/text/index.vue'),
+      meta: {
+        title: 'dict-text',
+        hidden: false,
+      },
+    },
+    {
       path: '/field',
       name: 'dictFieldDemo',
       component: () => import('../views/field/index.vue'),
@@ -72,6 +90,15 @@ const router = createRouter({
       component: () => import('../views/cell/index.vue'),
       meta: {
         title: 'dict-cell',
+        hidden: false,
+      },
+    },
+    {
+      path: '/cells',
+      name: 'dictCellsDemo',
+      component: () => import('../views/cells/index.vue'),
+      meta: {
+        title: 'dict-cells',
         hidden: false,
       },
     },
@@ -139,11 +166,29 @@ const router = createRouter({
       },
     },
     {
+      path: '/dropdown-menu',
+      name: 'DictDropdownMenuDemo',
+      component: () => import('../views/dropdown-menu/index.vue'),
+      meta: {
+        title: 'dict-dropdown-menu',
+        hidden: false,
+      },
+    },
+    {
       path: '/cascader',
       name: 'DictCascaderDemo',
       component: () => import('../views/cascader/index.vue'),
       meta: {
         title: 'dict-cascader',
+        hidden: false,
+      },
+    },
+    {
+      path: '/tree-select',
+      name: 'DictTreeSelectDemo',
+      component: () => import('../views/tree-select/index.vue'),
+      meta: {
+        title: 'dict-tree-select',
         hidden: false,
       },
     },
@@ -193,6 +238,15 @@ const router = createRouter({
       },
     },
     {
+      path: '/datetime-range',
+      name: 'DictDatetimeRangeDemo',
+      component: () => import('../views/datetime-range/index.vue'),
+      meta: {
+        title: 'dict-datetime-range',
+        hidden: false,
+      },
+    },
+    {
       path: '/date-picker',
       name: 'DictDatePickerDemo',
       component: () => import('../views/date-picker/index.vue'),
@@ -216,6 +270,15 @@ const router = createRouter({
       component: () => import('../views/functions/index.vue'),
       meta: {
         title: 'dict-functions',
+        hidden: false,
+      },
+    },
+    {
+      path: '/dynamic-components',
+      name: 'DictDynamicComponents',
+      component: () => import('../views/dynamic-components/index.vue'),
+      meta: {
+        title: 'dict-dynamic-components',
         hidden: false,
       },
     },

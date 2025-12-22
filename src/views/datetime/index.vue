@@ -64,13 +64,14 @@ onBeforeUnmount(() => {
     <dict-datetime label="发财日期" v-model="date2" clearable placeholder="请选择"></dict-datetime>
     <dict-datetime label="有清除按钮时不展示右边箭头" v-model="date3" clearable :showArrow="false" placeholder="请选择"></dict-datetime>
     <div class="title">可选择永久</div>
-    <dict-datetime label="展示永久" v-model="date4" showForever placeholder="请选择"></dict-datetime>
-    <dict-datetime label="配置永久文字替换" v-model="date5" showForever foreverLabel="长久" :showArrow="false"
+    <dict-datetime label="展示永久" v-model="date4" showForever clearable placeholder="请选择"></dict-datetime>
+    <dict-datetime label="配置永久文字替换" v-model="date5" clearable showForever foreverLabel="长久" :showArrow="false"
       placeholder="请选择"></dict-datetime>
-    <dict-datetime label="永久对应的值" v-model="date6" showForever foreverValue="2099-12-31" placeholder="请选择"
+    <dict-datetime label="永久对应的值" v-model="date6" clearable showForever foreverValue="2099-12-31" placeholder="请选择"
       @dictChange="dictChange"></dict-datetime>
     <div class="title">配置间隔符</div>
-    <dict-datetime label="间隔符改为/和-" v-model="date7" dateSpacer="/" timeSpacer="-" placeholder="请选择"></dict-datetime>
+    <dict-datetime label="间隔符改为/和-" v-model="date7" clearable dateSpacer="/" timeSpacer="-"
+      placeholder="请选择"></dict-datetime>
     <div class="title">配置自定义format</div>
     <dict-datetime label="yyyy:MM:dd hh-dd" v-model="date8" date-format="yyyy:MM:dd" time-format="hh-dd"
       placeholder="请选择"></dict-datetime>
